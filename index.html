@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十万以内数字读法练习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.5;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .description {
+            color: #666;
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .practice-area {
+            background-color: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+        
+        .practice-title {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .number-container {
+            margin-bottom: 40px;
+        }
+        
+        .digit-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        
+        .digit-cell {
+            width: 90px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            font-weight: bold;
+            color: #4a6fa5;
+        }
+        
+        .number-row {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .number-cell {
+            width: 90px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: bold;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border: 3px solid #e0e0e0;
+            margin: 0 3px;
+        }
+        
+        .empty-cell {
+            background-color: transparent;
+            border-color: transparent;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .generate-btn {
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.6rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            box-shadow: 0 6px 12px rgba(74, 111, 165, 0.25);
+        }
+        
+        .generate-btn:hover {
+            background-color: #3a5a80;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(74, 111, 165, 0.3);
+        }
+        
+        .generate-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 8px rgba(74, 111, 165, 0.2);
+        }
+        
+        .note {
+            text-align: center;
+            color: #777;
+            font-size: 1.2rem;
+            margin-top: 30px;
+            font-style: italic;
+            width: 100%;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        
+        .counter {
+            font-size: 1.4rem;
+            color: #4a6fa5;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            background-color: #f0f5ff;
+            padding: 10px 25px;
+            border-radius: 8px;
+            border: 2px solid #e0e7ff;
+        }
+        
+        @media (max-width: 768px) {
+            .digit-cell, .number-cell {
+                width: 70px;
+            }
+            
+            .digit-cell {
+                height: 60px;
+                font-size: 2rem;
+            }
+            
+            .number-cell {
+                height: 85px;
+                font-size: 3.2rem;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .practice-title {
+                font-size: 1.6rem;
+                margin-bottom: 30px;
+            }
+            
+            .practice-area {
+                padding: 30px 20px;
+            }
+            
+            .generate-btn {
+                padding: 16px 40px;
+                font-size: 1.4rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .digit-cell, .number-cell {
+                width: 55px;
+            }
+            
+            .digit-cell {
+                height: 50px;
+                font-size: 1.7rem;
+            }
+            
+            .number-cell {
+                height: 70px;
+                font-size: 2.6rem;
+            }
+            
+            h1 {
+                font-size: 1.9rem;
+            }
+            
+            .description {
+                font-size: 1.1rem;
+            }
+            
+            .practice-title {
+                font-size: 1.4rem;
+                margin-bottom: 25px;
+            }
+            
+            .generate-btn {
+                padding: 14px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .counter {
+                font-size: 1.2rem;
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>十万以内数字读法练习</h1>
+        <p class="description">对照位值提示，练习数字读法（0-100:10%，101-1000:30%，1001-10000:30%，10001-100000:30%）</p>
+    </header>
+    
+    <div class="counter" id="counter">第 1 个数字</div>
+    
+    <section class="practice-area">
+        <div class="practice-title">位值对照练习</div>
+        
+        <!-- 位值提示行 -->
+        <div class="number-container">
+            <div class="digit-row">
+                <div class="digit-cell">万</div>
+                <div class="digit-cell">千</div>
+                <div class="digit-cell">百</div>
+                <div class="digit-cell">十</div>
+                <div class="digit-cell">个</div>
+            </div>
+            
+            <!-- 数字行 -->
+            <div class="number-row" id="numberRow">
+                <!-- 数字将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="generate-btn" id="generateBtn">下一个数字</button>
+        </div>
+    </section>
+    
+    <p class="note">点击"下一个数字"按钮或按空格键生成新数字，数字按照指定概率分布随机生成</p>
+
+    <script>
+        // 计数器
+        let counter = 1;
+        
+        // 统计信息（仅在控制台记录）
+        const stats = {
+            '0-100': { count: 0 },
+            '101-1000': { count: 0 },
+            '1001-10000': { count: 0 },
+            '10001-100000': { count: 0 }
+        };
+        
+        // DOM元素
+        const generateBtn = document.getElementById('generateBtn');
+        const numberRow = document.getElementById('numberRow');
+        const counterElement = document.getElementById('counter');
+        
+        // 按照概率分布生成数字范围
+        function getRandomRange() {
+            // 生成0-99的随机数
+            const randomPercent = Math.floor(Math.random() * 100);
+            
+            // 根据概率分布确定范围
+            if (randomPercent < 10) { // 0-9 (10%)
+                return { min: 0, max: 100, name: '0-100' };
+            } else if (randomPercent < 40) { // 10-39 (30%)
+                return { min: 101, max: 1000, name: '101-1000' };
+            } else if (randomPercent < 70) { // 40-69 (30%)
+                return { min: 1001, max: 10000, name: '1001-10000' };
+            } else { // 70-99 (30%)
+                return { min: 10001, max: 100000, name: '10001-100000' };
+            }
+        }
+        
+        // 在指定范围内生成随机整数
+        function getRandomNumberInRange(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        
+        // 将数字拆分为各位数字的数组
+        function splitDigits(num) {
+            return num.toString().split('').map(digit => parseInt(digit));
+        }
+        
+        // 更新统计信息
+        function updateStats(rangeName) {
+            // 更新统计计数
+            stats[rangeName].count++;
+            
+            // 每生成10个数字，在控制台显示一次统计信息
+            if (counter % 10 === 0) {
+                // 计算总次数
+                const total = stats['0-100'].count + stats['101-1000'].count + 
+                             stats['1001-10000'].count + stats['10001-100000'].count;
+                
+                console.log(`=== 第${counter}个数字统计 ===`);
+                console.log(`0-100: ${stats['0-100'].count}次 (${(stats['0-100'].count/total*100).toFixed(1)}%)`);
+                console.log(`101-1000: ${stats['101-1000'].count}次 (${(stats['101-1000'].count/total*100).toFixed(1)}%)`);
+                console.log(`1001-10000: ${stats['1001-10000'].count}次 (${(stats['1001-10000'].count/total*100).toFixed(1)}%)`);
+                console.log(`10001-100000: ${stats['10001-100000'].count}次 (${(stats['10001-100000'].count/total*100).toFixed(1)}%)`);
+                console.log(`目标分布：0-100(10%)、101-1000(30%)、1001-10000(30%)、10001-100000(30%)`);
+            }
+        }
+        
+        // 生成并显示数字
+        function generateNumber() {
+            // 按概率分布选择范围
+            const range = getRandomRange();
+            
+            // 在选定范围内生成随机数字
+            const num = getRandomNumberInRange(range.min, range.max);
+            const digits = splitDigits(num);
+            
+            // 更新统计信息
+            updateStats(range.name);
+            
+            // 更新计数器
+            counterElement.textContent = `第 ${counter} 个数字`;
+            
+            // 清空之前的数字
+            numberRow.innerHTML = '';
+            
+            // 数字的最大位数是6位（100000）
+            // 我们需要在5个单元格中显示数字，从右向左对齐
+            
+            // 计算需要显示的空格数
+            const maxCells = 5; // 万、千、百、十、个
+            const emptyCells = maxCells - digits.length;
+            
+            // 添加前导空格（左边的空位）
+            for (let i = 0; i < emptyCells; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'number-cell empty-cell';
+                numberRow.appendChild(emptyCell);
+            }
+            
+            // 添加数字
+            for (let i = 0; i < digits.length; i++) {
+                const digitCell = document.createElement('div');
+                digitCell.className = 'number-cell';
+                digitCell.textContent = digits[i];
+                numberRow.appendChild(digitCell);
+            }
+            
+            // 增加计数器
+            counter++;
+            
+            // 在控制台输出数字（供教师参考）
+            console.log(`第${counter-1}个数字: ${num} (范围: ${range.name})`);
+        }
+        
+        // 生成按钮点击事件
+        generateBtn.addEventListener('click', generateNumber);
+        
+        // 添加键盘快捷键支持
+        document.addEventListener('keydown', function(event) {
+            // 按空格键或Enter键生成新数字
+            if (event.code === 'Space' || event.code === 'Enter') {
+                event.preventDefault();
+                generateNumber();
+                
+                // 添加视觉反馈
+                generateBtn.style.backgroundColor = '#3a5a80';
+                setTimeout(() => {
+                    generateBtn.style.backgroundColor = '#4a6fa5';
+                }, 200);
+            }
+        });
+        
+        // 页面加载时初始生成数字
+        generateNumber();
+        
+        // 初始统计信息
+        console.log('数字读法练习已启动');
+        console.log('概率分布：0-100(10%)、101-1000(30%)、1001-10000(30%)、10001-100000(30%)');
+    </script>
+</body>
+</html>
